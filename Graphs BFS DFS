@@ -1,0 +1,62 @@
+// Online Java Compiler (Editor)
+// Write and run Java online using this editor.
+import java.util.*;
+class Graph<T>{
+    Map<T,List<T>> map = new HashMap<>();
+
+    void recursion(T cur, Set<T> visited){
+        visited.add(cur);
+        System.out.print(cur + " ");
+        for (T neig : map.get(cur)){
+            if(!visited.contains(neig)){
+                recursion(neig,visited);
+            }
+        }
+    }
+
+    void DFS(T start){
+        Set<T> visited = new HashSet<>();
+        recursion(start,visited);        
+    }
+
+    void BFS(T start){
+        Queue<T> q = new LinkedList<>();
+        Set<T> visited = new HashSet<>();
+
+        q.offer(start);
+        visited.add(start);
+
+        while(!q.isEmpty()){
+            T cur = q.poll();
+            System.out.println(cur + " ");
+
+            for (T neig : map.get(cur)){
+                if (!visited.contains(neig)){
+                    visited.add(neig);
+                    q.offer(neig);
+                }
+            }
+        }
+    }
+
+    void addEdge(T source,T dest, boolean bidi){
+        if (!map.containsKey(source)){
+            map.put(source,new LinkedList<T>());            
+        }
+        if (!map.containsKey(dest)){
+            map.put(dest,new LinkedList<T>());
+        }
+        map.get(source).add(dest);
+        if (bidi == true){
+            map.get(dest).add(source);
+        }           
+    }  
+}
+
+class Main {
+    public static void main(String[] args) {
+        Graph<Integer> g = new Graph<Integer>();
+        g.addEdge(1,2,true);
+        
+    }
+}
